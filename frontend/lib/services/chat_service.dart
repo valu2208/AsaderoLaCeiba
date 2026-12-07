@@ -4,11 +4,42 @@ import 'package:http/http.dart' as http;
 import 'package:asadero/services/api_config.dart';
 import 'package:asadero/services/user_service.dart';
 
+// Un plato que la IA muestra como tarjeta (foto, nombre y precio)
+class ProductoChat {
+  final String nombre;
+  final String descripcion;
+  final double precio;
+  final String? imagenUrl;
+
+  const ProductoChat({
+    required this.nombre,
+    required this.descripcion,
+    required this.precio,
+    this.imagenUrl,
+  });
+
+  factory ProductoChat.fromJson(Map<String, dynamic> json) {
+    final foto = json['imagen_url']?.toString() ?? '';
+
+    return ProductoChat(
+      nombre: json['nombre']?.toString() ?? '',
+      descripcion: json['descripcion']?.toString() ?? '',
+      precio: (json['precio'] as num?)?.toDouble() ?? 0,
+      imagenUrl: foto.isEmpty ? null : foto,
+    );
+  }
+}
+
 class RespuestaChat {
   final String texto;
   final String? sesionId;
+  final List<ProductoChat> productos;
 
-  const RespuestaChat({required this.texto, this.sesionId});
+  const RespuestaChat({
+    required this.texto,
+    this.sesionId,
+    this.productos = const [],
+  });
 }
 
 class ConversacionChat {
@@ -125,9 +156,14 @@ class ChatService {
       if (response.statusCode == 200) {
         final data = jsonDecode(utf8.decode(response.bodyBytes));
 
+        final productos = (data['productos'] as List? ?? [])
+            .map((p) => ProductoChat.fromJson(Map<String, dynamic>.from(p)))
+            .toList();
+
         return RespuestaChat(
           texto: data['mensaje']?.toString() ?? 'No se recibió respuesta.',
           sesionId: data['sesion_id']?.toString(),
+          productos: productos,
         );
       }
 

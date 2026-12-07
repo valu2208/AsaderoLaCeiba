@@ -79,6 +79,50 @@ const obtenerNombreProducto = (producto, idioma) => {
     return producto.nombre;
 };
 
+// Descripción según el idioma seleccionado.
+const obtenerDescripcionProducto = (producto, idioma) => {
+    if (idioma === 'English') {
+        return producto.description_en || producto.descripcion;
+    }
+
+    if (idioma === 'Português') {
+        return producto.descripcion_pt || producto.descripcion;
+    }
+
+    return producto.descripcion;
+};
+
+// Máximo de tarjetas que se muestran en una respuesta.
+const MAX_TARJETAS = 20;
+
+// Datos que ve el cliente en cada tarjeta: foto, nombre y precio.
+const armarTarjetas = (productos, imagenes, idioma) => {
+    const vistos = new Set();
+    const tarjetas = [];
+
+    for (const producto of productos) {
+        const nombre = obtenerNombreProducto(producto, idioma);
+        const precio = Number(producto.precio_cop);
+        const clave = `${normalizarTexto(producto.nombre)}|${precio}`;
+
+        // El mismo plato puede estar en dos categorías: se muestra una vez.
+        if (vistos.has(clave) || !Number.isFinite(precio)) continue;
+        vistos.add(clave);
+
+        tarjetas.push({
+            id: producto.id,
+            nombre,
+            descripcion: obtenerDescripcionProducto(producto, idioma) || '',
+            precio,
+            imagen_url: imagenes.get(String(producto.id)) || null
+        });
+
+        if (tarjetas.length >= MAX_TARJETAS) break;
+    }
+
+    return tarjetas;
+};
+
 const hablaDeDolares = (mensaje) =>
     /\b(dólar(?:es)?|usd|dls|dollars?|bucks)\b/i.test(mensaje);
 
@@ -253,6 +297,11 @@ export const enviarMensaje = async (req, res) => {
         const productosDisponibles = productos || [];
         const hoy = diaDeHoy();
 
+        // Fotos de los platos (solo para las tarjetas; la IA no las recibe).
+        const imagenesProductos = new Map(
+            productosDisponibles.map(p => [String(p.id), p.imagen_url || ''])
+        );
+
         // Solo productos visibles, disponibles y que se sirven hoy.
         const productosCliente = productosParaCliente(
             productosDisponibles,
@@ -352,6 +401,9 @@ Identifica:
 3. Si quiere conocer un precio.
 4. Qué producto menciona.
 5. El ID del producto.
+6. Si el cliente quiere VER productos (el menú, una categoría,
+   un plato, precios o recomendaciones).
+7. Los IDs de los productos que se deben mostrar.
 
 CLASIFICACIÓN DEL TEMA:
 
@@ -420,6 +472,20 @@ REGLAS:
 - Si no identificas el producto, deja los campos vacíos.
 - Reconoce los nombres de productos en español, inglés y portugués.
 
+MOSTRAR PRODUCTOS:
+- "mostrar_productos" es true cuando el cliente pide ver o conocer el menú,
+  la carta, los platos, una categoría (desayuno, almuerzo, bebidas,
+  gaseosas, fin de semana), un plato concreto, su precio o una
+  recomendación de qué comer.
+- "ids_productos" contiene los IDs de la lista que respondan a lo pedido:
+  * Menú o carta completa: todos los IDs de la lista.
+  * Una categoría: solo los productos de esa categoría.
+  * Un plato concreto: solo ese ID.
+  * Una recomendación: entre 1 y 4 IDs que encajen con lo pedido.
+- Si el cliente solo hace una pregunta general (horarios, pagos, cómo usar
+  la app, saludos), "mostrar_productos" es false e "ids_productos" es [].
+- Usa únicamente IDs que existan en la lista.
+
 PRODUCTOS QUE SE PUEDEN OFRECER HOY:
 ${JSON.stringify(productosParaGroq, null, 2)}
 
@@ -430,7 +496,9 @@ Devuelve únicamente JSON válido:
     "habla_de_dolares": false,
     "quiere_precio": false,
     "producto_mencionado": "",
-    "id_producto": ""
+    "id_producto": "",
+    "mostrar_productos": false,
+    "ids_productos": []
 }
 `
                 },
@@ -618,6 +686,48 @@ No vuelvas a calcular la conversión.
             }
         }
 
+        // Tarjetas con foto y precio que se muestran debajo del mensaje.
+        let productosMostrar = [];
+
+        if (resultadoAnalisis.mostrar_productos === true) {
+            const ids = Array.isArray(resultadoAnalisis.ids_productos)
+                ? resultadoAnalisis.ids_productos.map(String)
+                : [];
+
+            if (ids.length > 0) {
+                productosMostrar = productosFiltrados.filter(
+                    p => ids.includes(String(p.id))
+                );
+            } else {
+                productosMostrar = productoSeleccionado
+                    ? [productoSeleccionado]
+                    : productosFiltrados;
+            }
+        } else if (productoSeleccionado && resultadoAnalisis.quiere_precio) {
+            productosMostrar = [productoSeleccionado];
+        }
+
+        const tarjetas = armarTarjetas(
+            productosMostrar,
+            imagenesProductos,
+            idioma
+        );
+
+        const contextoTarjetas = tarjetas.length > 0
+            ? `
+TARJETAS DE PRODUCTOS (tiene prioridad sobre las reglas del menú):
+El sistema mostrará debajo de tu mensaje tarjetas con la foto, el nombre
+y el precio de: ${tarjetas.map(t => t.nombre).join(', ')}.
+- Escribe solo una introducción breve (máximo 2 frases) y, si ayuda,
+  una recomendación corta.
+- No repitas la lista de productos ni sus precios en tu texto${
+    resultadoAnalisis.habla_de_dolares
+        ? ', salvo el valor en dólares que pidió el cliente'
+        : ''
+}.
+`
+            : '';
+
         const reglasDolares = resultadoAnalisis.habla_de_dolares
             ? `
 Si el cliente solicita un precio en dólares:
@@ -692,20 +802,58 @@ No vuelvas a calcularla.
 
 ${reglasDolares}
 
+CÓMO USAR LA APP (información oficial para ayudar al cliente a navegar;
+explica paso a paso, de forma sencilla, y no inventes nada más):
+- Idioma: en la primera pantalla, "Cambio de idioma" (arriba a la derecha)
+  permite elegir Español, English o Português.
+- Sin iniciar sesión se puede ver el menú y "Lo más pedido". Para hacer
+  pedidos, ver el historial o editar el perfil hay que iniciar sesión o
+  registrarse (también se puede entrar con Google).
+- Registro: en "Iniciar sesión" tocar "¿No tienes cuenta? Regístrate", llenar
+  nombre, teléfono, correo y contraseña (mínimo 6 caracteres), aceptar los
+  términos y tocar "Crear cuenta". Llega un código al correo que se escribe
+  en la app y se toca "Verificar y proceder" (o "Reenviar código").
+- Contraseña olvidada: en "Iniciar sesión", tocar "¿Olvidaste contraseña?",
+  escribir el correo, ingresar el código que llega y crear la nueva.
+- Barra inferior: Inicio (casa), Perfil (persona), Menú (cuatro cuadros),
+  Historial (reloj) y Carrito.
+- Ver la carta: en Inicio está "Lo más pedido"; el ícono de los cuatro
+  cuadros abre el Menú con Desayuno, Almuerzo, Gaseosas y Fin de semana
+  (Fin de semana solo está disponible sábado y domingo). "Más información"
+  muestra el detalle del plato y el botón "+" lo agrega al carrito.
+- Hacer un pedido: abrir el Carrito, revisar platos y cantidades, tocar
+  "Indicar mi mesa", elegir el número de la mesa (las mesas en rojo están
+  ocupadas) y tocar "Realizar pedido".
+- Seguir el pedido: la campana de arriba (Notificaciones) avisa cuando el
+  pedido es recibido, está en preparación, listo o entregado.
+- Historial: el ícono del reloj muestra los pedidos anteriores con
+  "Ver detalle" y, cuando el pedido está entregado, "Pagar mi cuenta".
+- Perfil: el ícono de la persona abre Información personal (editar nombre,
+  teléfono, dirección y barrio y "Guardar cambios"), Notificaciones, Ayuda
+  (el manual de usuario), Cerrar sesión y Eliminar cuenta.
+- Este asistente se abre con el muñequito de la esquina inferior derecha
+  o con el ícono de mensaje de la parte de arriba.
+- Si el cliente dice que no encuentra algo o que no sabe cómo hacerlo,
+  guíalo con pasos cortos y numerados usando solo esta información.
+  Si no está aquí, dile que consulte "Ayuda" en su perfil o pregunte
+  a un mesero.
+
 CÓMO SE PAGA (información oficial; no inventes nada más):
 - El pago se hace al terminar de comer, desde la app.
 - Cuando el pedido aparece como Entregado, el cliente entra a Historial
   y toca el botón "Pagar mi cuenta" (en inglés "Pay my bill", en
   portugués "Pagar minha conta").
-- Allí aparece un código QR: lo escanea, paga desde su app bancaria
-  o billetera y selecciona la foto del comprobante.
-- Luego envía el comprobante. El pago queda "en revisión" hasta que
-  el administrador lo apruebe o lo rechace; si lo rechaza, el cliente
-  debe enviar el comprobante de nuevo.
-- También existe el pago presencial directamente en el asadero.
+- La app pregunta cómo va a pagar: por transferencia (QR) o en efectivo.
+- Transferencia: aparece un código QR; lo escanea, paga desde su app
+  bancaria o billetera, selecciona la foto del comprobante y la envía.
+  El pago queda "en revisión" hasta que el administrador lo apruebe o
+  lo rechace; si lo rechaza, el cliente debe intentarlo de nuevo.
+- Efectivo: no usa QR ni comprobante. La app le muestra cuánto debe pagar;
+  toca "Pagaré en efectivo", paga al mesero o en el asadero y el
+  administrador confirma que recibió el dinero.
 - No menciones caja, tarjeta, Pix ni otros métodos que no estén aquí.
-  Si preguntan por otro método, di que solo se paga con el QR de la
-  app o de forma presencial en el asadero.
+  Si preguntan por otro método, di que solo se paga por transferencia
+  (QR) o en efectivo.
 
 HOY ES: ${hoy}
 
@@ -713,6 +861,8 @@ PRODUCTOS VISIBLES, DISPONIBLES Y QUE SE SIRVEN HOY:
 ${contextoProductos}
 
 ${contextoConversion}
+
+${contextoTarjetas}
 `
                 },
                 ...mensajesHistorial
@@ -733,16 +883,25 @@ ${contextoConversion}
             });
         }
 
+        // En el historial se guarda también la lista, porque las tarjetas
+        // solo se dibujan en el momento de la respuesta.
+        const respuestaGuardada = tarjetas.length > 0
+            ? `${respuesta}\n${tarjetas
+                .map(t => `${t.nombre}: $${t.precio.toLocaleString('es-CO')} COP`)
+                .join('\n')}`
+            : respuesta;
+
         await guardarConversacion(
             sesion_id,
             usuario_id,
             mensajeLimpio,
-            respuesta
+            respuestaGuardada
         );
 
         return res.status(200).json({
             mensaje: respuesta,
-            sesion_id
+            sesion_id,
+            productos: tarjetas
         });
 
     } catch (error) {

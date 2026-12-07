@@ -21,6 +21,8 @@ class TarjetaComprobante extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final url = pago['comprobante_pago_url']?.toString() ?? '';
+    // Sin comprobante y método presencial = el cliente pagará en efectivo
+    final efectivo = url.isEmpty && pago['metodo_pago'] == 'presencial';
     final mesa = pago['numero_mesa'];
     final total = double.tryParse('${pago['total']}') ?? 0;
     final formato = total.toStringAsFixed(0).replaceAllMapped(
@@ -45,6 +47,28 @@ class TarjetaComprobante extends StatelessWidget {
             Text('${pago['cliente'] ?? 'Cliente'} · \$$formato',
                 style: const TextStyle(color: Colors.white)),
             const SizedBox(height: 10),
+            if (efectivo)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.payments_outlined, color: AppColors.goldSand),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Pago en efectivo: el cliente pagará \$$formato. '
+                        'Confirma cuando recibas el dinero.',
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (url.isNotEmpty)
               GestureDetector(
                 onTap: () => _ampliar(context, url),
@@ -59,8 +83,8 @@ class TarjetaComprobante extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: ocupado ? null : onRechazar,
-                  child: const Text('Rechazar',
-                      style: TextStyle(color: Colors.redAccent)),
+                  child: Text(efectivo ? 'No recibido' : 'Rechazar',
+                      style: const TextStyle(color: Colors.redAccent)),
                 ),
               ),
               const SizedBox(width: 10),
@@ -70,7 +94,7 @@ class TarjetaComprobante extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white),
-                  child: const Text('Aprobar'),
+                  child: Text(efectivo ? 'Pago recibido' : 'Aprobar'),
                 ),
               ),
             ]),

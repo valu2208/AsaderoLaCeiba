@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:asadero/core/colores.dart';
+import 'package:asadero/core/exigir_sesion.dart';
 import 'package:asadero/core/idioma.dart';
 import 'package:asadero/core/traducciones.dart';
 import 'package:asadero/services/user_service.dart';
@@ -32,6 +32,8 @@ class _InformacionPersonalState extends State<InformacionPersonal> {
   }
 
   Future<void> _cargarDatos() async {
+    if (!await exigirSesionOLogin(context)) return;
+
     final prefs = await SharedPreferences.getInstance();
 
     _nombreController.text = prefs.getString('user_nombre') ?? '';

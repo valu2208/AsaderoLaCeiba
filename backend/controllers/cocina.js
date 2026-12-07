@@ -1,8 +1,9 @@
 import { obtenerPedidosPorEstadosBD } from '../models/pedido.js';
 import { avanzarPedido, PASOS_COCINA } from '../utils/flujoPedido.js';
 
-// Pedidos que le llegan a cocina: los que el mesero ya envió
-const ESTADOS_COCINA = ['En cocina', 'En preparación'];
+// Pedidos que le llegan a cocina: los que el mesero ya envió.
+// "Listo" se incluye para poder devolver un pedido marcado por error.
+const ESTADOS_COCINA = ['En cocina', 'En preparación', 'Listo'];
 
 // Obtener pedidos para cocina
 export const listarPedidosCocina = async (req, res) => {

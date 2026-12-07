@@ -147,9 +147,17 @@ class DetallePedidoPersonal extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  '${pedido.cliente} · ${pedido.hace}',
-                  style: _estilo(16, AppColors.earthBrown),
+                child: Row(
+                  children: [
+                    const Icon(Icons.person_outline, color: AppColors.earthBrown),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        '${pedido.cliente} · ${pedido.hace}',
+                        style: _estilo(16, AppColors.earthBrown, negrita: true),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               _estado(),

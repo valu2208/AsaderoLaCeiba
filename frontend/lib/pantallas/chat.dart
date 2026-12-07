@@ -5,6 +5,7 @@ import 'package:asadero/componentes/burbuja_mensaje.dart';
 import 'package:asadero/componentes/encabezado_chat.dart';
 import 'package:asadero/componentes/campo_mensaje.dart';
 import 'package:asadero/componentes/indicador_escribiendo.dart';
+import 'package:asadero/componentes/tarjeta_producto_chat.dart';
 import 'package:asadero/services/chat_service.dart';
 
 class Chat extends StatefulWidget {
@@ -18,7 +19,8 @@ class _ChatState extends State<Chat> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
 
-  late final List<Map<String, String>> _mensajes;
+  // Cada mensaje: role, text y (solo el bot) productos para mostrar como tarjetas
+  late final List<Map<String, dynamic>> _mensajes;
 
   bool _cargando = false;
   String? _sesionId;
@@ -78,7 +80,11 @@ class _ChatState extends State<Chat> {
     setState(() {
       _sesionId = respuesta.sesionId ?? _sesionId;
 
-      _mensajes.add({'role': 'bot', 'text': respuesta.texto});
+      _mensajes.add({
+        'role': 'bot',
+        'text': respuesta.texto,
+        'productos': respuesta.productos,
+      });
 
       _cargando = false;
     });
@@ -140,9 +146,19 @@ class _ChatState extends State<Chat> {
                 itemBuilder: (context, index) {
                   final mensaje = _mensajes[index];
 
-                  return BurbujaMensaje(
-                    texto: mensaje['text']!,
-                    esUsuario: mensaje['role'] == 'user',
+                  final productos =
+                      (mensaje['productos'] as List<ProductoChat>?) ?? [];
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      BurbujaMensaje(
+                        texto: mensaje['text'] as String,
+                        esUsuario: mensaje['role'] == 'user',
+                      ),
+                      for (final producto in productos)
+                        TarjetaProductoChat(producto: producto),
+                    ],
                   );
                 },
               ),

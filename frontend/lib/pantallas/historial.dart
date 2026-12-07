@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:asadero/core/transicion.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
+import 'package:asadero/core/exigir_sesion.dart';
 import 'package:asadero/core/idioma.dart';
 import 'package:asadero/core/traducciones.dart';
 import 'package:asadero/componentes/barra_nav_inferior.dart';
@@ -37,6 +38,9 @@ class _HistorialState extends State<Historial> {
   }
 
   Future<void> cargarPedidos() async {
+    if (!await exigirSesionOLogin(context)) return;
+    if (!mounted) return;
+
     setState(() {
       cargando = true;
       error = null;
@@ -124,6 +128,10 @@ class _HistorialState extends State<Historial> {
       'total': formatearTotal(pedido['total']),
       'estado': pedido['estado']?.toString() ?? 'Pendiente',
       'estado_pago': pedido['estado_pago']?.toString() ?? '',
+      'metodo_pago': pedido['metodo_pago']?.toString() ?? '',
+      'comprobante': (pedido['comprobante_pago_url']?.toString() ?? '').isEmpty
+          ? ''
+          : 'si',
       if (pedido['numero_mesa'] != null)
         'mesa': pedido['numero_mesa'].toString(),
     };

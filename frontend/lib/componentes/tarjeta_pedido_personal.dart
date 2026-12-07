@@ -64,7 +64,15 @@ class TarjetaPedidoPersonal extends StatelessWidget {
                   _estado(),
                 ],
               ),
-              _linea('${pedido.cliente} · ${pedido.hace}', opacidad: 0.8),
+              // Nombre con el que se registró quien hizo el pedido
+              Row(
+                children: [
+                  const Icon(Icons.person_outline, color: AppColors.goldSand, size: 18),
+                  const SizedBox(width: 6),
+                  Expanded(child: _linea(pedido.cliente, size: 15, negrita: true)),
+                  _linea(pedido.hace, size: 12, opacidad: 0.8),
+                ],
+              ),
               if (pedido.mesa != null) ...[
                 const SizedBox(height: 4),
                 Row(

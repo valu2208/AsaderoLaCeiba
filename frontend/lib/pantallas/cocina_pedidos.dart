@@ -26,6 +26,14 @@ class CocinaPedidos extends StatelessWidget {
       estadoSiguiente: 'Listo',
       vacio: 'No estás preparando ningún pedido.',
     ),
+    // Para devolver un pedido que se marcó como listo por error
+    PestanaPedidos(
+      titulo: 'Listos',
+      estados: ['Listo'],
+      accion: 'Devolver a preparación',
+      estadoSiguiente: 'En preparación',
+      vacio: 'No hay pedidos listos esperando al mesero.',
+    ),
   ];
 
   @override

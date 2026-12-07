@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
+import 'package:asadero/core/icono_ingrediente.dart';
 import '../models/ingrediente.dart';
 
 // Card de un ingrediente: cantidad, mínimo y una barra que se acorta cuando falta
@@ -42,7 +43,27 @@ class TarjetaIngrediente extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Expanded(child: _texto(i.nombre, size: 18, negrita: true)),
+                  Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    margin: const EdgeInsets.only(right: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.goldSand.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      iconoIngrediente(i.nombre),
+                      style: const TextStyle(fontSize: 22),
+                    ),
+                  ),
+                  Expanded(
+                    child: _texto(
+                      nombreSinEmoji(i.nombre).isEmpty ? i.nombre : nombreSinEmoji(i.nombre),
+                      size: 18,
+                      negrita: true,
+                    ),
+                  ),
                   if (i.bajo) ...[
                     const Icon(Icons.warning_amber_rounded, color: AppColors.goldSand, size: 20),
                     const SizedBox(width: 4),

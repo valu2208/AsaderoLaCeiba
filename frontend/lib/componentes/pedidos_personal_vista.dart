@@ -121,6 +121,12 @@ class _PedidosPersonalVistaState extends State<PedidosPersonalVista> {
     );
   }
 
+  // Con 4 pestañas (admin) o títulos largos (cocina) no caben todas en el ancho:
+  // se vuelve desplazable para que ningún título quede cortado
+  bool get _desplazable =>
+      widget.pestanas.length > 3 ||
+      widget.pestanas.any((p) => p.titulo.length > 10);
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -128,6 +134,11 @@ class _PedidosPersonalVistaState extends State<PedidosPersonalVista> {
       child: Column(
         children: [
           TabBar(
+            isScrollable: _desplazable,
+            tabAlignment: _desplazable ? TabAlignment.start : null,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 18),
+            labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+            unselectedLabelStyle: const TextStyle(fontSize: 14),
             labelColor: AppColors.demonicPresence,
             unselectedLabelColor: AppColors.earthBrown.withValues(alpha: 0.6),
             indicatorColor: AppColors.redPrayerFlag,

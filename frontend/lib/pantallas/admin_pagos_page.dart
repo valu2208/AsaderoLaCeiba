@@ -68,7 +68,7 @@ class _AdminPagosPageState extends State<AdminPagosPage> {
       return Center(child: Text(_error!, textAlign: TextAlign.center));
     }
     if (_pagos.isEmpty) {
-      return const Center(child: Text('No hay comprobantes por revisar.'));
+      return const Center(child: Text('No hay pagos por revisar.'));
     }
     return ListView(
       padding: const EdgeInsets.all(16),

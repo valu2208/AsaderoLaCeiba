@@ -26,12 +26,32 @@ export const guardarComprobanteBD = async (id, url) => {
   return { data, error };
 };
 
+// El cliente dice que pagará en efectivo: queda pendiente, sin comprobante.
+// Se guarda como 'presencial' (el método que ya existe para pagar en el asadero).
+export const registrarPagoEfectivoBD = async (id) => {
+  const { data, error } = await supabase
+    .from('pedidos')
+    .update({
+      metodo_pago: 'presencial',
+      comprobante_pago_url: null,
+      estado_pago: 'Pendiente',
+      observacion_pago: null
+    })
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+
+  return { data, error };
+};
+
+// Pagos por revisar: comprobantes de transferencia y pagos en efectivo
+// (efectivo = método presencial, pendiente y sin comprobante).
 export const listarComprobantesBD = async () => {
   const { data: pedidos, error } = await supabase
     .from('pedidos')
-    .select('id, usuario_id, total, numero_mesa, estado, estado_pago, comprobante_pago_url, fecha_pedido')
+    .select('id, usuario_id, total, numero_mesa, estado, estado_pago, metodo_pago, comprobante_pago_url, fecha_pedido')
     .eq('estado_pago', 'Pendiente')
-    .not('comprobante_pago_url', 'is', null)
+    .or('comprobante_pago_url.not.is.null,metodo_pago.eq.presencial')
     .order('id', { ascending: false });
 
   if (error) return { error };

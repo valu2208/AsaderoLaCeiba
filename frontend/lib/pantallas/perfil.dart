@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:asadero/core/colores.dart';
+import 'package:asadero/core/exigir_sesion.dart';
 import 'package:asadero/core/idioma.dart';
 import 'package:asadero/core/traducciones.dart';
 import 'package:asadero/core/navegacion_rol.dart';
@@ -53,6 +54,8 @@ class _PerfilState extends State<Perfil> {
   }
 
   Future<void> _cargarUsuario() async {
+    if (!await exigirSesionOLogin(context)) return;
+
     final prefs = await SharedPreferences.getInstance();
     final nombreUsuario = await UserService.getNombre();
     final fotoUsuario = await UserService.getAvatar();

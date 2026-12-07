@@ -22,7 +22,13 @@ class TarjetaPedido extends StatelessWidget {
   (String, Color)? _pago() {
     switch (pedido['estado_pago']) {
       case 'Pendiente':
-        return (texto('pago_revision'), Colors.orangeAccent);
+        // Sin comprobante y método presencial = el cliente pagará en efectivo
+        final efectivo = pedido['metodo_pago'] == 'presencial' &&
+            (pedido['comprobante'] ?? '').isEmpty;
+        return (
+          texto(efectivo ? 'pago_efectivo_pendiente' : 'pago_revision'),
+          Colors.orangeAccent,
+        );
       case 'Aprobado':
         return (texto('pago_aprobado'), Colors.greenAccent);
       case 'Rechazado':

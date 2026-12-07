@@ -110,6 +110,31 @@ class PedidoService {
     }
   }
 
+  // El cliente avisa que pagará en efectivo: no hay QR ni comprobante
+  Future<void> pagarEnEfectivo(int pedidoId) async {
+    final token = await UserService.getToken();
+
+    if (token == null || token.isEmpty) {
+      throw Exception('Tu sesión ha expirado. Inicia sesión nuevamente.');
+    }
+
+    final respuesta = await http.post(
+      Uri.parse('${ApiConfig.baseUrl}/api/pedidos/$pedidoId/pago-efectivo'),
+      headers: {...ApiConfig.headers, 'Authorization': 'Bearer $token'},
+    );
+
+    if (respuesta.statusCode != 200) {
+      String mensaje = 'No se pudo registrar el pago en efectivo.';
+
+      try {
+        final datos = jsonDecode(respuesta.body);
+        if (datos is Map) mensaje = datos['error'] ?? datos['message'] ?? mensaje;
+      } catch (_) {}
+
+      throw Exception(mensaje);
+    }
+  }
+
   Future<void> subirComprobante({
     required int pedidoId,
     required XFile imagen,

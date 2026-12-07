@@ -10,7 +10,9 @@ export const PASOS_MESERO = {
 };
 
 export const PASOS_COCINA = {
-    'En preparación': ['En cocina'],
+    // Desde "Listo" se puede devolver a preparación si se marcó por error
+    // (solo mientras el mesero no lo haya entregado)
+    'En preparación': ['En cocina', 'Listo'],
     'Listo': ['En cocina', 'En preparación']
 };
 
@@ -57,14 +59,30 @@ export const avanzarPedido = async (id, nuevoEstado, pasosPermitidos, extras = {
         return { codigo: 500, error: errorEstado?.message || 'No se pudo actualizar el pedido' };
     }
 
+    // ¿La cocina devolvió un pedido que ya había marcado como listo?
+    const devuelto = pedido.estado === 'Listo' && nuevoEstado === 'En preparación';
+
     // Aviso al cliente
     registrarError('cliente', await crearNotificacion({
         usuario_id: actualizado.usuario_id,
         pedido_id: actualizado.id,
         tipo: 'estado_pedido',
         titulo: `Pedido #${actualizado.id}: ${nuevoEstado}`,
-        mensaje: MENSAJES_CLIENTE[nuevoEstado]
+        mensaje: devuelto
+            ? 'Tu pedido sigue en preparación. Te avisamos cuando esté listo.'
+            : MENSAJES_CLIENTE[nuevoEstado]
     }));
+
+    // Si estaba listo y vuelve a cocina, el mesero no debe llevarlo todavía
+    if (devuelto) {
+        const mesa = actualizado.numero_mesa ? ` de la mesa ${actualizado.numero_mesa}` : '';
+        registrarError('meseros', await avisarRol('mesero', {
+            pedido_id: actualizado.id,
+            tipo: 'estado_pedido',
+            titulo: `Pedido #${actualizado.id} volvió a cocina`,
+            mensaje: `El pedido${mesa} aún no está listo. No lo lleves todavía.`
+        }));
+    }
 
     // Avisos al personal
     if (nuevoEstado === 'En cocina') {

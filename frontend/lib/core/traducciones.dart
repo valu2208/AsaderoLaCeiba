@@ -23,12 +23,22 @@ final Map<String, String> espanol = {
   'limite_plato': 'Máximo {n} unidades de un mismo plato por pedido.',
   'limite_pedido': 'Máximo {n} platos por pedido.',
   'pago_al_final':
-      'El pago se hace al terminar de comer: cuando pidas la cuenta, entra a Historial y toca "Pagar mi cuenta" para ver el QR.',
+      'El pago se hace al terminar de comer: cuando pidas la cuenta, entra a Historial y toca "Pagar mi cuenta". Podrás pagar por transferencia (QR) o en efectivo.',
   'pagar_cuenta': 'Pagar mi cuenta',
   'enviar_comprobante': 'Enviar comprobante',
   'pago_revision': 'Pago en revisión',
   'pago_aprobado': 'Pago aprobado',
-  'pago_rechazado': 'Pago rechazado: envía el comprobante de nuevo',
+  'pago_rechazado': 'Pago rechazado: inténtalo de nuevo',
+  'pago_pregunta': '¿Cómo vas a pagar?',
+  'pago_transferencia': 'Transferencia (QR)',
+  'pago_efectivo': 'Efectivo',
+  'pago_efectivo_info':
+      'Debes pagar {total} en efectivo. Paga al mesero o en el asadero y el administrador confirmará tu pago.',
+  'confirmar_efectivo': 'Pagaré en efectivo',
+  'pago_efectivo_registrado':
+      'Listo. Paga en efectivo y el administrador confirmará tu pago.',
+  'pago_efectivo_pendiente': 'Pago en efectivo: pendiente de confirmar',
+  'error_pago_efectivo': 'No se pudo registrar el pago en efectivo.',
   'terminos_acepto':
       'Acepto los términos y condiciones y el uso de mis datos personales.',
   'terminos_leer': 'Leer',
@@ -280,12 +290,22 @@ final Map<String, String> ingles = {
   'limite_plato': 'Maximum {n} units of the same dish per order.',
   'limite_pedido': 'Maximum {n} dishes per order.',
   'pago_al_final':
-      'You pay when you finish eating: when you ask for the bill, go to History and tap "Pay my bill" to see the QR.',
+      'You pay when you finish eating: when you ask for the bill, go to History and tap "Pay my bill". You can pay by transfer (QR) or in cash.',
   'pagar_cuenta': 'Pay my bill',
   'enviar_comprobante': 'Send receipt',
   'pago_revision': 'Payment under review',
   'pago_aprobado': 'Payment approved',
-  'pago_rechazado': 'Payment rejected: send the receipt again',
+  'pago_rechazado': 'Payment rejected: please try again',
+  'pago_pregunta': 'How will you pay?',
+  'pago_transferencia': 'Transfer (QR)',
+  'pago_efectivo': 'Cash',
+  'pago_efectivo_info':
+      'You have to pay {total} in cash. Pay the waiter or at the restaurant and the administrator will confirm your payment.',
+  'confirmar_efectivo': 'I will pay in cash',
+  'pago_efectivo_registrado':
+      'Done. Pay in cash and the administrator will confirm your payment.',
+  'pago_efectivo_pendiente': 'Cash payment: waiting for confirmation',
+  'error_pago_efectivo': 'The cash payment could not be registered.',
   'terminos_acepto':
       'I accept the terms and conditions and the use of my personal data.',
   'terminos_leer': 'Read',
@@ -530,12 +550,22 @@ final Map<String, String> portugues = {
   'limite_plato': 'Máximo de {n} unidades do mesmo prato por pedido.',
   'limite_pedido': 'Máximo de {n} pratos por pedido.',
   'pago_al_final':
-      'O pagamento é feito ao terminar de comer: ao pedir a conta, vá em Histórico e toque em "Pagar minha conta" para ver o QR.',
+      'O pagamento é feito ao terminar de comer: ao pedir a conta, vá em Histórico e toque em "Pagar minha conta". Você pode pagar por transferência (QR) ou em dinheiro.',
   'pagar_cuenta': 'Pagar minha conta',
   'enviar_comprobante': 'Enviar comprovante',
   'pago_revision': 'Pagamento em análise',
   'pago_aprobado': 'Pagamento aprovado',
-  'pago_rechazado': 'Pagamento rejeitado: envie o comprovante novamente',
+  'pago_rechazado': 'Pagamento rejeitado: tente novamente',
+  'pago_pregunta': 'Como você vai pagar?',
+  'pago_transferencia': 'Transferência (QR)',
+  'pago_efectivo': 'Dinheiro',
+  'pago_efectivo_info':
+      'Você deve pagar {total} em dinheiro. Pague ao garçom ou no restaurante e o administrador confirmará seu pagamento.',
+  'confirmar_efectivo': 'Vou pagar em dinheiro',
+  'pago_efectivo_registrado':
+      'Pronto. Pague em dinheiro e o administrador confirmará seu pagamento.',
+  'pago_efectivo_pendiente': 'Pagamento em dinheiro: aguardando confirmação',
+  'error_pago_efectivo': 'Não foi possível registrar o pagamento em dinheiro.',
   'terminos_acepto':
       'Aceito os termos e condições e o uso dos meus dados pessoais.',
   'terminos_leer': 'Ler',

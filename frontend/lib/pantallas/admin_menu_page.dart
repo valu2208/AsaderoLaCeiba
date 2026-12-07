@@ -12,7 +12,8 @@ import '../componentes/fondo_degradado.dart';
 import '../componentes/lista_admin_productos.dart';
 import '../componentes/product_form_sheet.dart';
 
-// Gestión del Menú: platos por categoría (y por día en desayuno y almuerzo)
+// Gestión del Menú: platos por categoría (y por día, de lunes a domingo, en desayuno y almuerzo).
+// "Fin de semana" sigue aparte: son los platos a la carta de sábado y domingo.
 class AdminMenuPage extends StatefulWidget {
   const AdminMenuPage({super.key});
 
@@ -31,15 +32,15 @@ class _AdminMenuPageState extends State<AdminMenuPage> {
   final _service = AdminProductService();
   late Future<List<ProductoModel>> _productos;
   String _categoria = 'desayuno';
-  // Sábado y domingo no están en Desayuno ni Almuerzo: ese día empieza en lunes
-  String _dia = diasEntreSemana.contains(diaDeHoy()) ? diaDeHoy() : 'lunes';
+  // Desayuno y almuerzo se organizan con los 7 días (también sábado y domingo)
+  String _dia = diaDeHoy();
 
   // Solo desayuno y almuerzo cambian según el día
   bool get _usaDias => _categoria == 'desayuno' || _categoria == 'almuerzo';
 
   // Días que se pueden marcar al crear o editar un plato (null = no pide días)
   List<String>? get _diasPermitidos {
-    if (_usaDias) return diasEntreSemana;
+    if (_usaDias) return diasSemana;
     if (_categoria == 'fin_de_semana') return diasFinDeSemana;
     return null;
   }
@@ -103,6 +104,7 @@ class _AdminMenuPageState extends State<AdminMenuPage> {
             ),
             if (_usaDias)
               BarraDias(
+                dias: diasSemana,
                 seleccionado: _dia,
                 onCambio: (valor) => setState(() {
                   _dia = valor;

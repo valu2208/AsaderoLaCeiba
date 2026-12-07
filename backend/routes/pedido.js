@@ -11,6 +11,7 @@ import {
 
 import {
   subirComprobante,
+  pagarEnEfectivo,
   listarComprobantes,
   revisarPago
 } from '../controllers/pago.js';
@@ -50,6 +51,14 @@ router.post(
   verificarNoAdmin,
   uploadComprobante.single('comprobante'),
   subirComprobante
+);
+
+// Cliente: avisar que pagará en efectivo (sin QR ni comprobante).
+router.post(
+  '/pedidos/:id/pago-efectivo',
+  verificarToken,
+  verificarNoAdmin,
+  pagarEnEfectivo
 );
 
 // Admin/Personal: consultar todos los pedidos.
