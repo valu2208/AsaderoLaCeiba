@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
@@ -67,7 +68,7 @@ class TarjetaItemPedido extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: Colors.white.withValues(alpha: 0.55),
       elevation: 3,
       margin: const EdgeInsets.only(bottom: 14),
@@ -112,6 +113,6 @@ class TarjetaItemPedido extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
@@ -44,7 +45,7 @@ class TarjetaAdminProducto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Opacity(
+    return TarjetaAnimada(child: Opacity(
       opacity: producto.activo ? 1 : 0.6,
       child: Card(
         color: AppColors.demonicPresence,
@@ -91,6 +92,6 @@ class TarjetaAdminProducto extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

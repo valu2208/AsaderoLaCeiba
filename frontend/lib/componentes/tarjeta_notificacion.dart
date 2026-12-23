@@ -1,3 +1,5 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
+import 'package:asadero/componentes/icono_pedido.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/core/colores.dart';
 import 'package:asadero/core/fecha_notificacion.dart';
@@ -21,14 +23,14 @@ class TarjetaNotificacion extends StatelessWidget {
     final leida = notificacion['leida'] == true;
     final tipo = TipoNotificacion.de('${notificacion['tipo'] ?? ''}');
 
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.earthBrown,
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       child: ListTile(
         onTap: onTap,
         contentPadding: const EdgeInsets.all(14),
-        leading: Icon(tipo.icono, color: AppColors.goldSand, size: 30),
+        leading: IconoPedido(emoji: tipo.emoji),
         title: Row(
           children: [
             Container(
@@ -75,6 +77,6 @@ class TarjetaNotificacion extends StatelessWidget {
           style: const TextStyle(color: AppColors.goldSand, fontSize: 11),
         ),
       ),
-    );
+    ));
   }
 }

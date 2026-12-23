@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/core/avisar_limite.dart';
 import 'package:asadero/core/colores.dart';
@@ -41,7 +42,7 @@ class TarjetaProducto extends StatelessWidget {
             final ancho = constraints.maxWidth;
             final altoImagen = ancho * 0.6;
 
-            return Stack(
+            return TarjetaAnimada(child: Stack(
               clipBehavior: Clip.none,
               children: [
                 Container(
@@ -121,9 +122,7 @@ class TarjetaProducto extends StatelessWidget {
                                   );
                                   avisarLimite(context, limite);
                                 },
-                                onRestar: () {
-                                  CarritoEstado.restar(nombreOriginal);
-                                },
+                                onRestar: () => CarritoEstado.restar(nombreOriginal),
                               );
                             },
                           ),
@@ -142,7 +141,7 @@ class TarjetaProducto extends StatelessWidget {
                   ),
                 ),
               ],
-            );
+            ));
           },
         );
       },

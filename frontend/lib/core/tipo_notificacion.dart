@@ -6,6 +6,15 @@ class TipoNotificacion {
   final IconData icono;
   final String clave; // clave de traducción del nombre
 
+  // Dibujo del medallón de la lista
+  String get emoji => switch (clave) {
+        'tipo_bienvenida' => '👋',
+        'tipo_pedido' => '🛎️',
+        'tipo_estado_pedido' => '👨‍🍳',
+        'tipo_stock_bajo' => '📦',
+        _ => '🔔',
+      };
+
   const TipoNotificacion(this.color, this.icono, this.clave);
 
   static TipoNotificacion de(String tipo) {

@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
@@ -13,7 +14,7 @@ class TarjetaProductoChat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return TarjetaAnimada(child: Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
@@ -76,6 +77,6 @@ class TarjetaProductoChat extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

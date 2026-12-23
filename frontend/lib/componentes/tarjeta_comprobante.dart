@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/core/colores.dart';
 import 'package:asadero/componentes/visor_imagen.dart';
@@ -28,7 +29,7 @@ class TarjetaComprobante extends StatelessWidget {
     final formato = total.toStringAsFixed(0).replaceAllMapped(
         RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => '.');
 
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.earthBrown,
       margin: const EdgeInsets.only(bottom: 14),
       child: Padding(
@@ -101,6 +102,6 @@ class TarjetaComprobante extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }

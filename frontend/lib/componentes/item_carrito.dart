@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/componentes/imagen_adaptable.dart';
 import 'package:asadero/componentes/visor_imagen.dart';
@@ -25,7 +26,7 @@ class ItemCarrito extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.fondoComponentes,
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
@@ -54,6 +55,6 @@ class ItemCarrito extends StatelessWidget {
           onPressed: bloqueado ? null : () => CarritoEstado.eliminar(item.nombre),
         ),
       ),
-    );
+    ));
   }
 }

@@ -75,6 +75,23 @@ const _iconos = <String, String>{
   'carbon': '🔥',
   'leña': '🔥',
   'lena': '🔥',
+  'sancocho': '🍲', 'sopa': '🍲', 'caldo': '🍲', 'garbanzo': '🍲',
+  'pechuga': '🍗', 'pernil': '🍗', 'alita': '🍗', 'muslo': '🍗', 'asado': '🍗',
+  'trucha': '🐟', 'tilapia': '🐟', 'atun': '🐟',
+  'pepsi': '🥤', 'manzana': '🥤', 'colombiana': '🥤', 'postobon': '🥤', 'refresco': '🥤',
+  'limonada': '🧃',
+  'pepino': '🥒',
+  'berenjena': '🍆',
+  'brocoli': '🥦', 'coliflor': '🥦', 'apio': '🥦', 'acelga': '🥦', 'espinaca': '🥦',
+  'salsa': '🥫', 'mayonesa': '🥫', 'mostaza': '🥫', 'vinagre': '🥫',
+  'oregano': '🌿', 'laurel': '🌿', 'tomillo': '🌿', 'guasca': '🌿', 'condimento': '🌿', 'color': '🌿', 'comino': '🌿', 'adobo': '🌿', 'pimienta': '🌿',
+  'guanabana': '🍈', 'guayaba': '🍈', 'lulo': '🍈', 'maracuya': '🍈', 'papaya': '🍈', 'melon': '🍈',
+  'sandia': '🍉', 'patilla': '🍉',
+  'coco': '🥥',
+  'crema': '🥛', 'yogur': '🥛',
+  'avena': '🍚', 'cuchuco': '🍚',
+  'empaque': '🥡', 'icopor': '🥡', 'caja': '🥡', 'bolsa': '🥡', 'vaso': '🥡', 'plato': '🥡',
+  'cubierto': '🍴', 'cuchara': '🍴', 'tenedor': '🍴',
 };
 
 const iconoPorDefecto = '🍽️';

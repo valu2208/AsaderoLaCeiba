@@ -1,7 +1,9 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
 import 'package:asadero/core/icono_ingrediente.dart';
+import 'package:asadero/componentes/icono_ingrediente_circulo.dart';
 import '../models/ingrediente.dart';
 
 // Card de un ingrediente: cantidad, mínimo y una barra que se acorta cuando falta
@@ -28,7 +30,7 @@ class TarjetaIngrediente extends StatelessWidget {
     // La barra llena es el doble del mínimo: así se ve cuándo se está acabando
     final nivel = i.stockMinimo <= 0 ? 1.0 : (i.stockActual / (i.stockMinimo * 2)).clamp(0.0, 1.0);
 
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.demonicPresence,
       elevation: 4,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -43,20 +45,7 @@ class TarjetaIngrediente extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    alignment: Alignment.center,
-                    margin: const EdgeInsets.only(right: 12),
-                    decoration: BoxDecoration(
-                      color: AppColors.goldSand.withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
-                      iconoIngrediente(i.nombre),
-                      style: const TextStyle(fontSize: 22),
-                    ),
-                  ),
+                  IconoIngredienteCirculo(nombre: i.nombre),
                   Expanded(
                     child: _texto(
                       nombreSinEmoji(i.nombre).isEmpty ? i.nombre : nombreSinEmoji(i.nombre),
@@ -90,6 +79,6 @@ class TarjetaIngrediente extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

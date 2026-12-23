@@ -1,3 +1,5 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
+import 'package:asadero/componentes/icono_pedido.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/core/colores.dart';
 import 'package:asadero/core/traducciones.dart';
@@ -47,7 +49,7 @@ class TarjetaPedido extends StatelessWidget {
             : Colors.redAccent;
     final pago = _pago();
 
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.earthBrown,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
@@ -59,6 +61,8 @@ class TarjetaPedido extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
+              IconoPedido(nombre: producto),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   pedido['numero']!,
@@ -115,6 +119,6 @@ class TarjetaPedido extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ));
   }
 }

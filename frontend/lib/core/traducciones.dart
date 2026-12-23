@@ -13,6 +13,9 @@ String texto(String clave) {
 }
 
 final Map<String, String> espanol = {
+  'confirmar_borrar_historial': '¿Quieres borrar todo tu historial? Esta acción no se puede deshacer.',
+  'sin_pedidos_historial': 'Aún no tienes pedidos en tu historial.',
+  'producto': 'Producto',
   // Mesa, límites, pagos y términos
   'mesa': 'Mesa',
   'mesa_boton': 'Indicar mi mesa',
@@ -280,6 +283,9 @@ final Map<String, String> espanol = {
 };
 
 final Map<String, String> ingles = {
+  'confirmar_borrar_historial': 'Do you want to delete your whole history? This cannot be undone.',
+  'sin_pedidos_historial': 'You have no orders in your history yet.',
+  'producto': 'Product',
   // Table, limits, payments and terms
   'mesa': 'Table',
   'mesa_boton': 'Select my table',
@@ -540,6 +546,9 @@ final Map<String, String> ingles = {
 };
 
 final Map<String, String> portugues = {
+  'confirmar_borrar_historial': 'Quer apagar todo o seu histórico? Esta ação não pode ser desfeita.',
+  'sin_pedidos_historial': 'Você ainda não tem pedidos no seu histórico.',
+  'producto': 'Produto',
   // Mesa, limites, pagamentos e termos
   'mesa': 'Mesa',
   'mesa_boton': 'Indicar minha mesa',

@@ -1,3 +1,5 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
+import 'package:asadero/componentes/icono_pedido.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
@@ -45,7 +47,7 @@ class TarjetaPedidoPersonal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return TarjetaAnimada(child: Card(
       color: AppColors.demonicPresence,
       elevation: 4,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -60,6 +62,8 @@ class TarjetaPedidoPersonal extends StatelessWidget {
             children: [
               Row(
                 children: [
+                  IconoPedido(nombre: pedido.items.isEmpty ? '' : pedido.items.first.nombre),
+                  const SizedBox(width: 12),
                   Expanded(child: _linea('Pedido #${pedido.id}', size: 18, negrita: true)),
                   _estado(),
                 ],
@@ -110,6 +114,6 @@ class TarjetaPedidoPersonal extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

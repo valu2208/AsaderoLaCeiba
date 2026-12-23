@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:asadero/componentes/tarjeta_vidrio.dart';
 import 'package:asadero/core/roles.dart';
@@ -60,7 +61,7 @@ class TarjetaUsuario extends StatelessWidget {
     final inicial =
         usuario.nombre.isNotEmpty ? usuario.nombre[0].toUpperCase() : '?';
 
-    return TarjetaVidrio(
+    return TarjetaAnimada(child: TarjetaVidrio(
       claro: true,
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: ListTile(
@@ -100,6 +101,6 @@ class TarjetaUsuario extends StatelessWidget {
                 child: _etiqueta(conFlecha: true),
               ),
       ),
-    );
+    ));
   }
 }

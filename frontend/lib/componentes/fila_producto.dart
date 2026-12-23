@@ -1,3 +1,4 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/avisar_limite.dart';
@@ -72,7 +73,7 @@ class FilaProducto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    return TarjetaAnimada(child: Material(
       color: AppColors.demonicPresence,
       elevation: 5,
       borderRadius: BorderRadius.circular(24),
@@ -134,6 +135,6 @@ class FilaProducto extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 }

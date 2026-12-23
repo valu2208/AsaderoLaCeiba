@@ -1,3 +1,5 @@
+import 'package:asadero/componentes/tarjeta_animada.dart';
+import 'package:asadero/componentes/adornos_card.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:asadero/core/colores.dart';
@@ -12,17 +14,6 @@ class TarjetaOpcionMenu extends StatelessWidget {
   final VoidCallback onTap;
 
   const TarjetaOpcionMenu({super.key, required this.opcion, required this.onTap});
-
-  Widget _adorno(double diametro, double opacidad) {
-    return Container(
-      width: diametro,
-      height: diametro,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: opacidad),
-      ),
-    );
-  }
 
   Widget _textos(double derecha) {
     // Si el texto es más alto que la card (por ejemplo con el aviso del candado
@@ -102,7 +93,7 @@ class TarjetaOpcionMenu extends StatelessWidget {
   }
 
   Widget _card() {
-    return Padding(
+    return TarjetaAnimada(child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: LayoutBuilder(
         builder: (context, medidas) {
@@ -114,25 +105,7 @@ class TarjetaOpcionMenu extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Positioned.fill(child: FondoHero(opcion: opcion)),
-              Positioned.fill(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        right: -alto * 0.35,
-                        top: -alto * 0.30,
-                        child: _adorno(alto * 1.35, 0.10),
-                      ),
-                      Positioned(
-                        left: -alto * 0.25,
-                        bottom: -alto * 0.45,
-                        child: _adorno(alto * 0.9, 0.07),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              Positioned.fill(child: AdornosCard(alto: alto)),
               Align(
                 alignment: Alignment.centerLeft,
                 child: _textos(diametro),
@@ -160,6 +133,6 @@ class TarjetaOpcionMenu extends StatelessWidget {
           );
         },
       ),
-    );
+    ));
   }
 }
